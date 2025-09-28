@@ -1,0 +1,36 @@
+modules:
+  jira:adminPage:
+    - key: jira-gh-sync-hello-world-admin-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Github Sync
+  webtrigger:
+    - key: merge-trigger
+      function: merge-trigger-function
+      response:
+        type: dynamic
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: merge-trigger-function
+      handler: index.mergeTrigger
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/eda675f1-633a-4a95-a75c-9870b7b0ca6e
+permissions:
+  external:
+    fetch:
+      backend:
+        - "https://api.github.com"
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
